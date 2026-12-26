@@ -1,3 +1,5 @@
+import { FaInstagram, FaWhatsapp } from 'react-icons/fa6';
+
 const destination = encodeURIComponent(
   'Viva Artemia Mall, Avenida Artêmia Pires Freitas, Feira de Santana, Bahia',
 );
@@ -7,27 +9,12 @@ const socials = [
   {
     name: 'Instagram',
     url: import.meta.env.VITE_INSTAGRAM_URL,
-    icon: (
-      <>
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4.2" />
-        <circle cx="17.6" cy="6.5" r="1" fill="currentColor" stroke="none" />
-      </>
-    ),
+    Icon: FaInstagram,
   },
   {
     name: 'WhatsApp',
     url: import.meta.env.VITE_WHATSAPP_URL,
-    icon: (
-      <>
-        <path d="M7.2 20.1 3 21.2l1.1-4.3a9.2 9.2 0 1 1 3.1 3.2Z" />
-        <path
-          fill="currentColor"
-          stroke="none"
-          d="M8 7c.3-.3 1.3-.4 1.5 0l1.1 2.5c.2.5-.6 1.2-1 1.7a7.3 7.3 0 0 0 3.4 3.2l1.2-1.4c.2-.3.5-.2.8-.1l2.2 1.1c.6.3.1 1.7-.3 2.1-1 .9-2.4 1.2-4.8 0-2-1-4.9-3.6-5.3-6.1C6.6 8.8 7.2 7.7 8 7Z"
-        />
-      </>
-    ),
+    Icon: FaWhatsapp,
   },
 ];
 
@@ -61,7 +48,7 @@ export function Footer() {
             </div>
             <div id="contato">
               <h3 className="eyebrow mb-1">Contato</h3>
-              {socials.map(({ name, url, icon }) => (
+              {socials.map(({ name, url, Icon }) => (
                 <a
                   key={name}
                   href={url || undefined}
@@ -69,17 +56,7 @@ export function Footer() {
                   aria-disabled={!url}
                   className="flex min-h-11 w-fit items-center gap-3 hover:text-accent aria-disabled:text-muted"
                 >
-                  <svg
-                    aria-hidden="true"
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                  >
-                    {icon}
-                  </svg>
+                  <Icon aria-hidden="true" size={22} />
                   {name}
                 </a>
               ))}
