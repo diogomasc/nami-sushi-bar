@@ -2,6 +2,8 @@
 
 Site de um sushi bar fictício. O cardápio reúne 107 pratos com fotos, preços, busca por ingredientes, filtros por categoria e paginação. A página também apresenta o rodízio, os canais de delivery e o mapa interativo.
 
+[Visitar a página](https://nami-sushi-bar-omega.vercel.app/)
+
 ![Página inicial do Nami Sushi Bar com a foto de um nigiri e o botão Ver cardápio](docs/captura.webp)
 
 ## Tecnologias
