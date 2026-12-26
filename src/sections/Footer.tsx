@@ -79,6 +79,16 @@ export function Footer() {
       </div>
       <div className="page-wrap flex flex-wrap items-center justify-between gap-4 border-t border-line py-5 text-sm text-muted">
         <span>© Nami Sushi Bar</span>
+        <span>
+          © 2026{' '}
+          <a
+            className="underline underline-offset-4 hover:text-accent"
+            href="https://www.linkedin.com/in/diogomasc/"
+          >
+            Diogo Mascarenhas
+          </a>
+          . Todos os direitos reservados.
+        </span>
         <a className="py-3 hover:text-accent" href="#inicio">
           Voltar ao topo ↑
         </a>
