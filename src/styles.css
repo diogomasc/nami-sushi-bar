@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: Aptos, 'Segoe UI', sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --color-ink: #10100f;
+  --color-paper: #f4eee3;
+  --color-muted: #c1b8a9;
+  --color-accent: #ffa477;
+  --color-line: #41372e;
+  --color-panel: #1c1814;
+  --color-card: #1f1e1b;
+}
+
+@layer base {
+  :root {
+    @apply bg-ink text-paper scheme-dark antialiased motion-safe:scroll-smooth;
+  }
+
+  p {
+    @apply text-pretty leading-[1.6];
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-[#ffcd9f];
+  }
+
+  section[id],
+  article[id] {
+    @apply scroll-mt-6;
+  }
+}
+
+@utility page-wrap {
+  @apply mx-auto w-[min(calc(100%-2rem),1180px)] md:w-[min(calc(100%-6rem),1180px)];
+}
+
+@utility section-title {
+  @apply mt-2 mb-3 font-serif text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[1.15] tracking-tight text-balance;
+}
+
+@utility eyebrow {
+  @apply text-xs leading-relaxed font-bold tracking-wider text-accent uppercase;
+}
+
+@utility button {
+  @apply inline-flex min-h-11 rounded-full items-center justify-center gap-3 border border-transparent px-4 py-2.5 text-center text-sm leading-snug font-semibold;
+}
+
+@utility button-outline {
+  @apply border-[#746456] hover:bg-[#332820];
+}
+
+@utility button-primary {
+  @apply bg-accent text-[#20140f] hover:bg-[#ffc09d];
+}
