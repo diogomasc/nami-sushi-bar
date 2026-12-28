@@ -1,22 +1,9 @@
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa6';
+import { restaurant, socialLinks } from '../content/restaurant';
 
-const destination = encodeURIComponent(
-  'Viva Artemia Mall, Avenida Artêmia Pires Freitas, Feira de Santana, Bahia',
-);
-const email = import.meta.env.VITE_CONTACT_EMAIL;
-
-const socials = [
-  {
-    name: 'Instagram',
-    url: import.meta.env.VITE_INSTAGRAM_URL,
-    Icon: FaInstagram,
-  },
-  {
-    name: 'WhatsApp',
-    url: import.meta.env.VITE_WHATSAPP_URL,
-    Icon: FaWhatsapp,
-  },
-];
+const { address, hours, email } = restaurant;
+const destination = encodeURIComponent(address.mapQuery);
+const socialIcons = { instagram: FaInstagram, whatsapp: FaWhatsapp };
 
 export function Footer() {
   return (
@@ -25,11 +12,11 @@ export function Footer() {
         <div>
           <h2 className="section-title">Visite o Nami</h2>
           <address className="leading-relaxed text-muted not-italic">
-            <strong className="text-paper">Viva Artemia Mall</strong>
+            <strong className="text-paper">{address.venue}</strong>
             <br />
-            Av. Artêmia Pires Freitas, Santo Antônio dos Prazeres
+            {address.street}, {address.neighborhood}
             <br />
-            Feira de Santana, BA · CEP 40301-110
+            {address.city}, {address.region} · CEP {address.postalCode}
           </address>
           <a
             className="inline-flex min-h-11 items-center gap-2 text-accent underline underline-offset-4"
@@ -41,25 +28,28 @@ export function Footer() {
             <div>
               <h3 className="eyebrow mb-3">Horários</h3>
               <p className="leading-relaxed text-muted tabular-nums">
-                Terça a domingo
+                {hours.days}
                 <br />
-                Das 18h às 23h
+                {hours.time}
               </p>
             </div>
             <div id="contato">
               <h3 className="eyebrow mb-1">Contato</h3>
-              {socials.map(({ name, url, Icon }) => (
-                <a
-                  key={name}
-                  href={url || undefined}
-                  role="link"
-                  aria-disabled={!url}
-                  className="flex min-h-11 w-fit items-center gap-3 hover:text-accent aria-disabled:text-muted"
-                >
-                  <Icon aria-hidden="true" size={22} />
-                  {name}
-                </a>
-              ))}
+              {socialLinks.map(({ id, name, url }) => {
+                const Icon = socialIcons[id];
+                return (
+                  <a
+                    key={name}
+                    href={url || undefined}
+                    role="link"
+                    aria-disabled={!url}
+                    className="flex min-h-11 w-fit items-center gap-3 hover:text-accent aria-disabled:text-muted"
+                  >
+                    <Icon aria-hidden="true" size={22} />
+                    {name}
+                  </a>
+                );
+              })}
               {email && (
                 <a className="wrap-anywhere underline underline-offset-4" href={`mailto:${email}`}>
                   {email}
@@ -71,7 +61,7 @@ export function Footer() {
         <iframe
           className="h-72 w-full rounded-xl lg:h-88"
           src={`https://maps.google.com/maps?q=${destination}&z=16&output=embed`}
-          title="Viva Artemia Mall em Feira de Santana no Google Maps"
+          title={`${address.venue} em ${address.city} no Google Maps`}
           loading="lazy"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"

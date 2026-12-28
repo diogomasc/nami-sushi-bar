@@ -1,10 +1,7 @@
 import { money, type Dish } from './menu-data';
-export function DishCard({ dish, pending }: { dish: Dish; pending: boolean }) {
+export function DishCard({ dish }: { dish: Dish }) {
   return (
-    <li
-      className="relative flex min-w-0 flex-col overflow-hidden rounded-xl bg-card"
-      aria-hidden={pending}
-    >
+    <li className="flex min-w-0 flex-col overflow-hidden rounded-xl bg-card">
       <div className="relative bg-panel">
         <img
           src={`${import.meta.env.BASE_URL}food/${dish.id}.jpg`}
@@ -36,13 +33,6 @@ export function DishCard({ dish, pending }: { dish: Dish; pending: boolean }) {
           </div>
         </div>
       </div>
-      {pending && (
-        <div className="absolute inset-0 bg-card [&>div]:motion-safe:animate-pulse">
-          <div className="aspect-3/2 bg-line" />
-          <div className="m-4 h-5 w-2/3 rounded bg-line" />
-          <div className="mx-4 h-3 rounded bg-line" />
-        </div>
-      )}
     </li>
   );
 }

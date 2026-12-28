@@ -1,23 +1,23 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import { createContext, useContext, useId, useReducer, useRef } from 'react';
+import type { ComponentPropsWithoutRef, RefObject } from 'react';
+import { dishes, type Category } from './menu-data';
+import { getMenuPage } from './menu-query';
+import { initialMenuState, menuReducer } from './menu-state';
 
-import type { Category } from './menu-data';
-
-export function returnToMenu() {
-  const menu = document.getElementById('cardapio');
-  menu?.focus({ preventScroll: true });
-  menu?.scrollIntoView({ block: 'start' });
-}
-
-const MenuContext = createContext<{
+type MenuContextValue = {
   category: Category;
-  pending: boolean;
-  page: number;
-  setPage: (page: number) => void;
   query: string;
-  setQuery: (value: string) => void;
-  select: (category: Category) => void;
-} | null>(null);
+  results: ReturnType<typeof getMenuPage>;
+  resultsId: string;
+  resultsRef: RefObject<HTMLDivElement | null>;
+  search: (query: string) => void;
+  selectCategory: (category: Category) => void;
+  goToPage: (page: number) => void;
+  resetFilters: () => void;
+  showRodizio: () => void;
+};
+
+const MenuContext = createContext<MenuContextValue | null>(null);
 
 export function useMenu() {
   const menu = useContext(MenuContext);
@@ -25,33 +25,56 @@ export function useMenu() {
   return menu;
 }
 
-export function Root({ children }: { children: ReactNode }) {
-  const [category, setCategory] = useState<Category>('Todos');
-  const [page, setPage] = useState(1);
-  const [query, updateQuery] = useState('');
-  const [pending, setPending] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
+export function Root({ children, ...sectionProps }: ComponentPropsWithoutRef<'section'>) {
+  const [state, dispatch] = useReducer(menuReducer, initialMenuState);
+  const sectionRef = useRef<HTMLElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const resultsId = useId();
+  const results = getMenuPage(dishes, state);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  function setQuery(value: string) {
-    setPage(1);
-    updateQuery(value);
+  function focusMenu() {
+    sectionRef.current?.focus({ preventScroll: true });
+    sectionRef.current?.scrollIntoView({ block: 'start' });
   }
 
-  function select(next: Category) {
-    if (next === category) return;
-    window.clearTimeout(timer.current);
-    setPage(1);
-    setCategory(next);
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setPending(!reduceMotion);
-    if (!reduceMotion) timer.current = window.setTimeout(() => setPending(false), 180);
+  function selectCategory(category: Category) {
+    if (category === state.category) return;
+
+    // Uma lista curta pode soltar o filtro lateral antes de o usuário ver a nova grade.
+    const resultsElement = resultsRef.current;
+    if (resultsElement && resultsElement.getBoundingClientRect().top < 0) {
+      resultsElement.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    dispatch({ type: 'select-category', category });
   }
 
   return (
-    <MenuContext.Provider value={{ page, setPage, category, pending, select, query, setQuery }}>
-      {children}
+    <MenuContext.Provider
+      value={{
+        category: state.category,
+        query: state.query,
+        results,
+        resultsId,
+        resultsRef,
+        search: (query) => dispatch({ type: 'search', query }),
+        selectCategory,
+        goToPage: (page) => {
+          dispatch({ type: 'go-to-page', page });
+          focusMenu();
+        },
+        resetFilters: () => {
+          dispatch({ type: 'reset' });
+          focusMenu();
+        },
+        showRodizio: () => {
+          dispatch({ type: 'show-rodizio' });
+          focusMenu();
+        },
+      }}
+    >
+      <section {...sectionProps} ref={sectionRef} tabIndex={-1}>
+        {children}
+      </section>
     </MenuContext.Provider>
   );
 }
