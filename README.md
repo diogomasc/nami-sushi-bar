@@ -1,29 +1,71 @@
-﻿# Nami Sushi Bar
+# Nami Sushi Bar
 
-Site de um sushi bar fictício. O cardápio reúne 107 pratos com fotos, preços, busca por ingredientes, filtros por categoria e paginação. A página também apresenta o rodízio, os canais de delivery e o mapa interativo.
+Landing page de um sushi bar fictício de Feira de Santana. Desenvolvi a página como projeto de portfólio, com foco em um cardápio navegável, componentes React reutilizáveis e uma experiência responsiva do primeiro acesso à consulta do menu.
 
-[Visitar a página](https://nami-sushi-bar-omega.vercel.app/)
+[Visitar o site](https://nami-sushi-bar-omega.vercel.app/) · [Diogo Mascarenhas](https://www.linkedin.com/in/diogomasc/)
 
-![Página inicial do Nami Sushi Bar com a foto de um nigiri e o botão Ver cardápio](docs/captura.webp)
+## Prévia
+
+![Captura completa do site Nami Sushi Bar com abertura, cardápio, rodízio, história, delivery e localização](docs/nami-sushi-bar.png)
+
+## Funcionalidades
+
+- **Cardápio com 107 pratos** e fotos, preços, busca por prato ou ingrediente, categorias e paginação.
+- **Rodízio da casa** com atalho para consultar os 41 pratos incluídos.
+- **Delivery e localização** com canais configuráveis, cupons demonstrativos, horários e mapa.
+- **Acessibilidade** com navegação por teclado, anúncio dos resultados da busca, retorno de foco e suporte à preferência por movimento reduzido.
 
 ## Tecnologias
 
-React, TypeScript, Vite e Tailwind CSS. O projeto usa ESLint e Prettier para validação e formatação.
+| Tecnologia          | Uso no projeto                                                        |
+| ------------------- | --------------------------------------------------------------------- |
+| React e TypeScript  | Interface, estado do menu e tipos do catálogo                         |
+| Vite e Tailwind CSS | Desenvolvimento, build, estilos responsivos e tokens visuais          |
+| React Icons         | Ícones das redes sociais no rodapé                                    |
+| Jest                | Testes das regras do cardápio, do estado e da integridade do catálogo |
+| ESLint e Prettier   | Lint e formatação                                                     |
+| GitHub Actions      | Verificações automatizadas em pull requests e pushes na `main`        |
 
-## Como rodar localmente
+## Arquitetura
 
-Use Node.js 24 e npm. Na raiz do repositório, execute:
+O cardápio usa **compound components**. `Menu.Root` fornece estado e ações por contexto, enquanto `Menu.Search`, `Menu.Filters`, `Menu.Results` e `Menu.Rodizio` compõem a seção. A lógica de consulta e as transições de estado ficam em módulos TypeScript separados da interface.
 
-```bash
+```text
+.
+├── .github/workflows/ci.yml     # Validação no GitHub Actions
+├── docs/nami-sushi-bar.png      # Captura completa da página
+├── public/                     # Fotos dos pratos, fachada e delivery
+├── src/
+│   ├── App.tsx                 # Composição da landing page
+│   ├── content/restaurant.ts   # Dados comerciais e canais de contato
+│   ├── menu/
+│   │   ├── Menu.tsx            # Interface pública dos compound components
+│   │   ├── MenuContext.tsx      # Contexto, ações e gerenciamento de foco
+│   │   ├── menu-data.ts        # Catálogo e categorias
+│   │   ├── menu-query.ts       # Busca, filtros e paginação
+│   │   └── menu-state.ts       # Transições de estado
+│   ├── sections/                # Cabeçalho, abertura, história, delivery e rodapé
+│   └── styles.css              # Tema e estilos globais
+├── tests/                       # Suítes Jest
+├── .env.example
+├── jest.config.js
+└── vite.config.ts
+```
+
+## Executar localmente
+
+Use **Node.js 24** e npm.
+
+```sh
 npm ci
 npm run dev
 ```
 
-Abra a URL exibida no terminal. Execute `npm run check` para rodar o lint, verificar a formatação e gerar o build. Use `npm run preview` para conferir o build localmente.
+Abra o endereço exibido pelo Vite. Para testar o build localmente, execute `npm run build` e depois `npm run preview`.
 
-## Configuração dos links
+## Configurar contatos e delivery
 
-As variáveis abaixo são opcionais. Defina-as em `.env.local` para desenvolvimento e em **Settings → Environment Variables** na Vercel.
+Copie `.env.example` para `.env.local` e preencha os canais disponíveis. Na Vercel, use as mesmas chaves em **Settings → Environment Variables**.
 
 | Variável             | Valor                        |
 | -------------------- | ---------------------------- |
@@ -34,10 +76,14 @@ As variáveis abaixo são opcionais. Defina-as em `.env.local` para desenvolvime
 | `VITE_IFOOD_URL`     | URL do restaurante no iFood  |
 | `VITE_CARDAPIO_URL`  | URL do cardápio para pedidos |
 
-Os valores dessas variáveis ficam visíveis no site publicado. Use apenas links e dados públicos.
+Os valores `VITE_*` são públicos no build. Quando um canal está sem URL, seu link fica desativado.
 
-## Estrutura do projeto
+## Testes e qualidade
 
-- `src/menu/` — catálogo, busca, filtros, paginação e rodízio.
-- `src/sections/` — cabeçalho, abertura, história, delivery e rodapé.
-- `public/` — imagens do site e do cardápio.
+```sh
+npm test               # Executa as suítes Jest
+npm test -- --watch    # Reexecuta os testes durante a edição
+npm run check          # Lint, formatação, testes, TypeScript e build
+```
+
+As suítes cobrem busca sem acentos, filtro do rodízio, paginação, transições de estado e a existência das fotos dos pratos. O CI instala as dependências com `npm ci` e executa `npm run check`.
