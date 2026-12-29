@@ -67,3 +67,111 @@
 @utility button-primary {
   @apply bg-accent text-[#20140f] hover:bg-[#ffc09d];
 }
+
+.nami-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+      circle at 50% 100%,
+      transparent 7px,
+      #ffa47730 8px,
+      transparent 9px 14px,
+      #ffa47730 15px,
+      transparent 16px 21px,
+      #ffa47730 22px,
+      transparent 23px 28px,
+      #ffa47730 29px,
+      transparent 30px
+    )
+    0 0/60px 30px;
+  mask-image: radial-gradient(ellipse 62% 55% at bottom left, black, transparent);
+}
+.nami-hero .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.nami-hero .eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+}
+.enlarge {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: zoom-in;
+  background: #10100fee;
+  border: 1px solid #f4eee399;
+}
+.enlarge:is(:hover, :focus-visible) {
+  color: var(--color-ink);
+  background: var(--color-accent);
+  outline: 2px solid white;
+  box-shadow: 0 0 0 6px black;
+}
+.dish-preview {
+  margin: auto;
+  background: var(--color-panel);
+  color: var(--color-paper);
+  width: min(92vw, 44rem);
+  max-height: 90dvh;
+  border: 1px solid #746456;
+  border-radius: 1rem;
+}
+.dish-preview::backdrop {
+  background: #060402df;
+}
+.dish-preview form {
+  position: sticky;
+  top: 0;
+  height: 0;
+  display: flex;
+  justify-content: end;
+  padding-inline: 1rem;
+}
+.dish-preview button {
+  margin-top: 1rem;
+  background: var(--color-ink);
+}
+.dish-preview img {
+  width: 100%;
+  max-height: 55dvh;
+  object-fit: contain;
+  background: #100c09;
+}
+html:has(.dish-preview[open]) {
+  overflow: hidden;
+}
+@keyframes serve {
+  from {
+    scale: 1.055;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nami-hero img {
+    animation: serve 1.35s ease-out;
+  }
+  .nami-hero .page-wrap,
+  .dish-preview[open] {
+    animation: menu-enter 0.35s ease-out;
+  }
+  .dish-photo img,
+  .button {
+    transition:
+      scale 0.35s,
+      background-color 0.2s;
+  }
+  .dish-photo:has(.enlarge:is(:focus-visible, :hover)) img {
+    scale: 1.07;
+  }
+}

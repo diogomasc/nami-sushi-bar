@@ -1,10 +1,10 @@
 export function Hero() {
   return (
     <section
-      className="relative isolate flex items-center lg:min-h-[calc(100svh-5rem)] overflow-hidden border-y border-[#322921] bg-[#16130f]"
+      className="nami-hero relative isolate flex items-center lg:min-h-[calc(100svh-5rem)] overflow-hidden border-y border-[#322921] bg-[#16130f]"
       aria-labelledby="hero-title"
     >
-      <div className="absolute inset-x-0 top-0 -z-10 h-66 after:absolute after:inset-0 after:bg-linear-to-t after:from-[#16130f] after:via-transparent md:inset-y-0 md:left-[36%] md:h-auto md:after:bg-linear-to-r md:after:via-[#16130f30] lg:after:via-[#16130f15]">
+      <div className="absolute inset-x-0 top-0 -z-10 h-66 overflow-hidden [mask-image:linear-gradient(to_top,transparent_2px,black_12%)] md:[mask-image:linear-gradient(to_right,transparent_2px,black_12%)] after:absolute after:inset-0 after:bg-linear-to-t after:from-[#16130f] after:via-transparent md:inset-y-0 md:left-[36%] md:h-auto md:after:bg-linear-to-r md:after:via-[#16130f30] lg:after:via-[#16130f15]">
         <img
           src={`${import.meta.env.BASE_URL}food/nigiri.jpg`}
           alt="Hashis de madeira seguram um nigiri de salmão sobre um prato preto."

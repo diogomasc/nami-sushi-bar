@@ -43,11 +43,12 @@ export function Results() {
 
   return (
     <>
-      <p className="sr-only" role="status">
-        {category}: {totalItems} {totalItems === 1 ? 'prato encontrado' : 'pratos encontrados'}.
-        {totalPages > 0 && ` Página ${page} de ${totalPages}.`}
-      </p>
       <div className="min-w-0 scroll-mt-4" id={resultsId} ref={resultsRef}>
+        <p role="status" className="mb-3 text-sm text-muted tabular-nums">
+          <strong className="text-paper">{category}</strong> · {totalItems}{' '}
+          {totalItems === 1 ? 'prato encontrado' : 'pratos encontrados'}
+          {totalPages > 1 && ` · Página ${page} de ${totalPages}`}
+        </p>
         {items.length ? (
           <ul
             key={category}
