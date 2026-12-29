@@ -6,7 +6,7 @@ Landing page de um sushi bar fictício de Feira de Santana. Desenvolvi a página
 
 ## Prévia
 
-![Captura completa do site Nami Sushi Bar com abertura, cardápio, rodízio, história, delivery e localização](docs/nami-sushi-bar.png)
+![Captura completa do site Nami Sushi Bar com abertura, cardápio, rodízio, história, delivery e localização](docs/nami-sushi.png)
 
 ## Funcionalidades
 
@@ -33,7 +33,7 @@ O cardápio usa **compound components**. `Menu.Root` fornece estado e ações po
 ```text
 .
 ├── .github/workflows/ci.yml     # Validação no GitHub Actions
-├── docs/nami-sushi-bar.png      # Captura completa da página
+├── docs/nami-sushi.png          # Captura completa da página
 ├── public/                     # Fotos dos pratos, fachada e delivery
 ├── src/
 │   ├── App.tsx                 # Composição da landing page
